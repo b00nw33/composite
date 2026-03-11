@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composite Numbers Math API - Frontend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Composite Numbers Math API</h1>
+            <p>Interactive frontend for mathematical operations</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('single-number')">Single Number</button>
+            <button class="tab-btn" onclick="showTab('batch-numbers')">Batch Numbers</button>
+            <button class="tab-btn" onclick="showTab('primes')">Prime Range</button>
+            <button class="tab-btn" onclick="showTab('factors')">Factors</button>
+            <button class="tab-btn" onclick="showTab('gcd')">GCD</button>
+            <button class="tab-btn" onclick="showTab('lcm')">LCM</button>
+        </nav>
+
+        <main>
+            <!-- Single Number Tab -->
+            <div id="single-number" class="tab-content active">
+                <div class="card">
+                    <h2>Single Number Analysis</h2>
+                    <div class="input-group">
+                        <label for="single-number-input">Enter a number:</label>
+                        <input type="number" id="single-number-input" placeholder="e.g., 12">
+                    </div>
+                    <button class="btn-primary" onclick="getSingleNumber()">Analyze Number</button>
+                    <div id="single-number-result" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- Batch Numbers Tab -->
+            <div id="batch-numbers" class="tab-content">
+                <div class="card">
+                    <h2>Batch Numbers Analysis</h2>
+                    <div class="input-group">
+                        <label for="batch-numbers-input">Enter numbers (comma-separated):</label>
+                        <input type="text" id="batch-numbers-input" placeholder="e.g., 12, 15, 18">
+                    </div>
+                    <button class="btn-primary" onclick="getBatchNumbers()">Analyze Numbers</button>
+                    <div id="batch-numbers-result" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- Primes Tab -->
+            <div id="primes" class="tab-content">
+                <div class="card">
+                    <h2>Prime Numbers in Range</h2>
+                    <div class="input-group">
+                        <label for="prime-start">Start:</label>
+                        <input type="number" id="prime-start" value="1">
+                        <label for="prime-end">End:</label>
+                        <input type="number" id="prime-end" value="100">
+                    </div>
+                    <button class="btn-primary" onclick="getPrimes()">Find Primes</button>
+                    <div id="primes-result" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- Factors Tab -->
+            <div id="factors" class="tab-content">
+                <div class="card">
+                    <h2>Find All Factors</h2>
+                    <div class="input-group">
+                        <label for="factors-input">Enter a number:</label>
+                        <input type="number" id="factors-input" placeholder="e.g., 12">
+                    </div>
+                    <button class="btn-primary" onclick="getFactors()">Find Factors</button>
+                    <div id="factors-result" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- GCD Tab -->
+            <div id="gcd" class="tab-content">
+                <div class="card">
+                    <h2>Greatest Common Divisor (GCD)</h2>
+                    <div class="input-group">
+                        <label for="gcd-input">Enter numbers (comma-separated):</label>
+                        <input type="text" id="gcd-input" placeholder="e.g., 12, 15, 18">
+                    </div>
+                    <button class="btn-primary" onclick="getGCD()">Calculate GCD</button>
+                    <div id="gcd-result" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- LCM Tab -->
+            <div id="lcm" class="tab-content">
+                <div class="card">
+                    <h2>Least Common Multiple (LCM)</h2>
+                    <div class="input-group">
+                        <label for="lcm-input">Enter numbers (comma-separated):</label>
+                        <input type="text" id="lcm-input" placeholder="e.g., 12, 15, 18">
+                    </div>
+                    <button class="btn-primary" onclick="getLCM()">Calculate LCM</button>
+                    <div id="lcm-result" class="result-container"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Composite Numbers Math API. All mathematical operations performed server-side.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

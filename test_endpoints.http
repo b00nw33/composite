@@ -1,0 +1,62 @@
+### Test the Flask Math API endpoints
+
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/
+
+### Single Number Information
+GET {{baseUrl}}/api/number/12
+
+### Batch Numbers Information
+GET {{baseUrl}}/api/numbers?numbers=12,15,18,20
+
+### Prime Numbers in Range
+GET {{baseUrl}}/api/primes?start=1&end=30
+
+### Factors of a Number
+GET {{baseUrl}}/api/factors?number=24
+
+### GCD of Multiple Numbers
+GET {{baseUrl}}/api/gcd?numbers=12,15,18
+
+### LCM of Multiple Numbers
+GET {{baseUrl}}/api/lcm?numbers=12,15,18
+
+### Error Cases
+
+### Invalid number format
+GET {{baseUrl}}/api/number/abc
+
+### Missing numbers parameter
+GET {{baseUrl}}/api/numbers
+
+### Invalid numbers parameter
+GET {{baseUrl}}/api/numbers?numbers=12,abc,18
+
+### Invalid range parameters
+GET {{baseUrl}}/api/primes?start=abc&end=xyz
+
+### Missing number parameter
+GET {{baseUrl}}/api/factors
+
+### Invalid number parameter
+GET {{baseUrl}}/api/factors?number=abc
+
+### Missing numbers parameter
+GET {{baseUrl}}/api/gcd
+
+### Invalid numbers parameter
+GET {{baseUrl}}/api/gcd?numbers=12,abc,18
+
+### Only one number
+GET {{baseUrl}}/api/gcd?numbers=12
+
+### Missing numbers parameter
+GET {{baseUrl}}/api/lcm
+
+### Invalid numbers parameter
+GET {{baseUrl}}/api/lcm?numbers=12,abc,18
+
+### Only one number
+GET {{baseUrl}}/api/lcm?numbers=12
