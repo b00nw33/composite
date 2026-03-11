@@ -156,16 +156,50 @@ async function getBatchNumbers() {
                     <h3>Batch Analysis Results</h3>
                     <p>Analyzed ${numbers.length} numbers</p>
                 </div>
-                <div class="data-grid">
+                <div class="batch-grid">
                     ${numbers.map(num => {
                         const isPrimeClass = num.isPrime ? 'prime-badge' : 'composite-badge';
                         const isPrimeText = num.isPrime ? 'Prime' : 'Composite';
+                        
                         return `
-                            <div class="data-card">
-                                <h4>Number: ${num.number}</h4>
-                                <div class="value"><span class="${isPrimeClass}">${isPrimeText}</span></div>
-                                <p>Factor pairs: ${num.factorPairs.length}</p>
-                                <p>Prime factors: ${Object.keys(num.primeFactorization).length}</p>
+                            <div class="single-analysis-card">
+                                <div class="success-message">
+                                    <h3>Number ${num.number} Analysis</h3>
+                                </div>
+                                <div class="data-grid">
+                                    <div class="data-card">
+                                        <h4>Number</h4>
+                                        <div class="value">${num.number}</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <h4>Type</h4>
+                                        <div class="value"><span class="${isPrimeClass}">${isPrimeText}</span></div>
+                                    </div>
+                                    <div class="data-card">
+                                        <h4>Factor Pairs</h4>
+                                        <div class="value">${num.factorPairs.length}</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <h4>Prime Factors</h4>
+                                        <div class="value">${Object.keys(num.primeFactorization).length}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="list-container">
+                                    <h4>Factor Pairs:</h4>
+                                    <ul>
+                                        ${num.factorPairs.map(pair => `<li>[${pair[0]}, ${pair[1]}]</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="list-container">
+                                    <h4>Prime Factorization:</h4>
+                                    <ul>
+                                        ${Object.entries(num.primeFactorization).map(([factor, count]) => 
+                                            `<li>${factor}<sup>${count}</sup></li>`
+                                        ).join('')}
+                                    </ul>
+                                </div>
                             </div>
                         `;
                     }).join('')}

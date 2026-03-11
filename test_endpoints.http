@@ -1,6 +1,8 @@
 ### Test the Flask Math API endpoints
 
-@baseUrl = http://localhost:8080
+# @baseUrl = http://localhost:8080
+@baseUrl = https://composite-685739696174.us-central1.run.app
+
 
 ### Health Check
 GET {{baseUrl}}/
