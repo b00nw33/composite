@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Composite Numbers Math API - Frontend</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Composite Numbers Math (FastAPI)</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Composite Numbers Math API</h1>
+            <h1>Composite Numbers Math (FastAPI)</h1>
             <p>Interactive frontend for mathematical operations</p>
         </header>
 
@@ -109,6 +109,6 @@
         </footer>
     </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', path='script.js') }}"></script>
 </body>
 </html>

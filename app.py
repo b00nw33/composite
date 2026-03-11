@@ -1,8 +1,16 @@
-from flask import Flask, request, jsonify, render_template
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.requests import Request
 from math import gcd
 from functools import reduce
 
-app = Flask(__name__)
+app = FastAPI(title="Composite Numbers Math API", description="Interactive frontend for mathematical operations")
+templates = Jinja2Templates(directory="templates")
+
+# Mount static files
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 def get_factor_pairs(n):
     """Get all factor pairs of a number."""
@@ -110,12 +118,12 @@ def lcm_multiple(*numbers):
     
     return result
 
-@app.route('/api/number/<int:value>', methods=['GET'])
-def number_info(value):
+@app.get("/api/number/{value}", response_model=dict)
+async def number_info(value: int):
     """Get information about a single number."""
     abs_value = abs(value)
     
-    return jsonify({
+    return {
         'success': True,
         'result': {
             'number': value,
@@ -123,26 +131,18 @@ def number_info(value):
             'factorPairs': get_factor_pairs(abs_value),
             'primeFactorization': get_prime_factorization(abs_value),
         }
-    })
+    }
 
-@app.route('/api/numbers', methods=['GET'])
-def numbers_batch():
+@app.get("/api/numbers", response_model=dict)
+async def numbers_batch(numbers: str = Query(..., description="Comma-separated numbers, e.g., 12,15,18")):
     """Get information about multiple numbers."""
-    numbers_param = request.args.get('numbers')
-    
-    if not numbers_param:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide numbers parameter, e.g., ?numbers=12,15,18'
-        }), 400
+    if not numbers:
+        raise HTTPException(status_code=400, detail="Please provide numbers parameter, e.g., ?numbers=12,15,18")
     
     try:
-        number_array = [int(n.strip()) for n in numbers_param.split(',')]
+        number_array = [int(n.strip()) for n in numbers.split(',')]
     except ValueError:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide valid integers.'
-        }), 400
+        raise HTTPException(status_code=400, detail="Please provide valid integers.")
     
     results = []
     for value in number_array:
@@ -154,160 +154,114 @@ def numbers_batch():
             'primeFactorization': get_prime_factorization(abs_value),
         })
     
-    return jsonify({
+    return {
         'success': True,
         'result': {
             'numbers': results
         }
-    })
+    }
 
-@app.route('/api/primes', methods=['GET'])
-def prime_range():
+@app.get("/api/primes", response_model=dict)
+async def prime_range(start: int = Query(1, description="Start of range"), end: int = Query(100, description="End of range")):
     """Get prime numbers in a range."""
-    start = request.args.get('start', '1')
-    end = request.args.get('end', '100')
+    primes = get_primes_in_range(start, end)
     
-    try:
-        start_val = int(start)
-        end_val = int(end)
-    except ValueError:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide valid start and end parameters.'
-        }), 400
-    
-    primes = get_primes_in_range(start_val, end_val)
-    
-    return jsonify({
+    return {
         'success': True,
         'result': {
-            'range': {'start': start_val, 'end': end_val},
+            'range': {'start': start, 'end': end},
             'primes': primes,
             'count': len(primes)
         }
-    })
+    }
 
-@app.route('/api/factors', methods=['GET'])
-def factors():
+@app.get("/api/factors", response_model=dict)
+async def factors(number: int = Query(..., description="Number to find factors for")):
     """Get all factors of a number."""
-    number = request.args.get('number')
-    
     if not number:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide a number parameter.'
-        }), 400
+        raise HTTPException(status_code=400, detail="Please provide a number parameter.")
     
-    try:
-        num = int(number)
-    except ValueError:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide a valid integer.'
-        }), 400
-    
-    abs_value = abs(num)
+    abs_value = abs(number)
     factors_list = get_factors(abs_value)
     
-    return jsonify({
+    return {
         'success': True,
         'result': {
-            'number': num,
+            'number': number,
             'factors': factors_list,
             'count': len(factors_list)
         }
-    })
+    }
 
-@app.route('/api/gcd', methods=['GET'])
-def gcd_endpoint():
+@app.get("/api/gcd", response_model=dict)
+async def gcd_endpoint(numbers: str = Query(..., description="Comma-separated numbers, e.g., 12,15,18")):
     """Calculate GCD of multiple numbers."""
-    numbers_param = request.args.get('numbers')
-    
-    if not numbers_param:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide numbers parameter, e.g., ?numbers=12,15,18'
-        }), 400
+    if not numbers:
+        raise HTTPException(status_code=400, detail="Please provide numbers parameter, e.g., ?numbers=12,15,18")
     
     try:
-        number_array = [int(n.strip()) for n in numbers_param.split(',')]
+        number_array = [int(n.strip()) for n in numbers.split(',')]
     except ValueError:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide valid integers.'
-        }), 400
+        raise HTTPException(status_code=400, detail="Please provide valid integers.")
     
     if len(number_array) < 2:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide at least 2 numbers.'
-        }), 400
+        raise HTTPException(status_code=400, detail="Please provide at least 2 numbers.")
     
     result = gcd_multiple(*number_array)
     
-    return jsonify({
+    return {
         'success': True,
         'result': {
             'numbers': number_array,
             'gcd': result
         }
-    })
+    }
 
-@app.route('/api/lcm', methods=['GET'])
-def lcm_endpoint():
+@app.get("/api/lcm", response_model=dict)
+async def lcm_endpoint(numbers: str = Query(..., description="Comma-separated numbers, e.g., 12,15,18")):
     """Calculate LCM of multiple numbers."""
-    numbers_param = request.args.get('numbers')
-    
-    if not numbers_param:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide numbers parameter, e.g., ?numbers=12,15,18'
-        }), 400
+    if not numbers:
+        raise HTTPException(status_code=400, detail="Please provide numbers parameter, e.g., ?numbers=12,15,18")
     
     try:
-        number_array = [int(n.strip()) for n in numbers_param.split(',')]
+        number_array = [int(n.strip()) for n in numbers.split(',')]
     except ValueError:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide valid integers.'
-        }), 400
+        raise HTTPException(status_code=400, detail="Please provide valid integers.")
     
     if len(number_array) < 2:
-        return jsonify({
-            'success': False,
-            'error': 'Please provide at least 2 numbers.'
-        }), 400
+        raise HTTPException(status_code=400, detail="Please provide at least 2 numbers.")
     
     result = lcm_multiple(*number_array)
     
-    return jsonify({
+    return {
         'success': True,
         'result': {
             'numbers': number_array,
             'lcm': result
         }
-    })
+    }
 
-@app.route('/', methods=['GET'])
-def health_check():
+@app.get("/", response_model=dict)
+async def health_check():
     """Health check endpoint."""
-    return jsonify({
+    return {
         'success': True,
         'message': 'Composite Numbers Math API is running',
         'endpoints': {
-            'GET /api/number/<value>': 'Get information about a single number',
+            'GET /api/number/{value}': 'Get information about a single number',
             'GET /api/numbers?numbers=12,15,18': 'Get information about multiple numbers',
             'GET /api/primes?start=1&end=100': 'Get prime numbers in a range',
             'GET /api/factors?number=12': 'Get all factors of a number',
             'GET /api/gcd?numbers=12,15,18': 'Calculate GCD of multiple numbers',
             'GET /api/lcm?numbers=12,15,18': 'Calculate LCM of multiple numbers'
         }
-    })
+    }
 
-@app.route('/frontend', methods=['GET'])
-def frontend():
+@app.get("/frontend", response_class=HTMLResponse)
+async def frontend(request: Request):
     """Serve the frontend interface."""
-    return render_template('index.html')
+    return templates.TemplateResponse("index.html", {"request": request})
 
-if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=8080)
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8080, reload=True)

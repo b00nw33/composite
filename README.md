@@ -1,6 +1,6 @@
 # Composite Numbers Math API
 
-A Flask-based REST API for mathematical operations and number theory calculations.
+A FastAPI-based REST API for mathematical operations and number theory calculations.
 
 ## Features
 
@@ -20,23 +20,23 @@ A Flask-based REST API for mathematical operations and number theory calculation
 ### Installation
 
 1. Clone or download this project
-2. Navigate to the flask_app directory:
+2. Navigate to the project directory:
    ```bash
-   cd flask_app
+   cd composite
    ```
-3. Install dependencies:
+3. Install dependencies using uv:
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
 
 ### Running the Server
 
 Start the development server:
 ```bash
-python app.py
+uv run python app.py
 ```
 
-The API will be available at `http://localhost:5000`
+The API will be available at `http://localhost:8000`
 
 ## API Endpoints
 
@@ -200,8 +200,8 @@ Common error scenarios:
 
 ### Adding New Endpoints
 
-1. Add the route in `app.py`
-2. Implement the handler function
+1. Add the route in `app.py` using FastAPI syntax
+2. Implement the handler function with proper type hints
 3. Add validation and error handling
 4. Update this README
 
@@ -214,7 +214,7 @@ The project follows standard Python conventions:
 
 ## Dependencies
 
-- **Flask**: Web framework
+- **FastAPI**: Web framework
 - **Standard Library**: `math`, `functools` for mathematical operations
 
 ## License
